@@ -3,6 +3,7 @@ import { downloadGallery, Result } from "./misc.ts"
 import { parsedFetch, parsedImpitFetch } from "./parsedFetch.ts"
 import { IGDThreadDetailResponse, InstagramMessage } from "./instagramGQLTypes.ts"
 import { fetchInstagramPostMedia } from "./fetchInstagramPostMedia.ts"
+import console from "node:console"
 
 function exitError(error: Error | string): never {
   console.error(error)
@@ -32,10 +33,14 @@ async function getBaseRequest(): Promise<Result<Record<string, string>>> {
   return { av, fb_dtsg, jazoest, lsd, ...hardcodedStuff }
 }
 
+interface ChatContent {
+  chatTitle: string
+  messages: InstagramMessage[]
+}
 async function getRecentChatContent(
   chatID: string,
   baseRequest: Record<string, string>,
-): Promise<Result<{ chatTitle: string; messages: InstagramMessage[] }>> {
+): Promise<Result<ChatContent>> {
   const formData = new FormData()
   for (const [key, value] of Object.entries(baseRequest))
     formData.append(key, value)
@@ -77,22 +82,31 @@ console.log(`getting the shit we need to interact with instagram's graphql endpo
 const baseRequest = await getBaseRequest()
 if (Error.isError(baseRequest)) exitError(baseRequest)
 
-// single threaded because FUCK YOU THIS SHOULD RUN ONCE EVERY 30 MINUTES IT DOESNT NEED TO GO FAST
-for (const chatID of CHAT_IDS) {
-  console.log(`getting recent contents of chat ${chatID}`)
-  const chat = await getRecentChatContent(chatID, baseRequest)
-  if (Error.isError(chat)) exitError(chat)
+const LAST_CHECKED_MS = await Deno.readTextFile("./LAST_CHECKED_MS").then(Number).catch((_e) => 0)
+await Deno.writeTextFile("./LAST_CHECKED_MS", `${Temporal.Now.instant().epochMilliseconds}`)
+// get all chat contents concurrently so LAST_CHECKED_MS is more accurate for all of them
+console.log("getting recent contents for all chats")
+const chats = await Promise.all(CHAT_IDS.map((chatID) => getRecentChatContent(chatID, baseRequest)))
 
+for (const chat of chats) {
+  if (Error.isError(chat)) {
+    await Deno.writeTextFile("./LAST_CHECKED_MS", `${LAST_CHECKED_MS}`)
+    exitError(chat)
+  }
+}
+
+// no concurrent media downloading because FUCK YOU THIS SHOULD RUN ONCE EVERY 30 MINUTES IT DOESNT NEED TO GO FAST
+for (const chat of chats as ChatContent[]) {
   for (const message of chat.messages.toReversed()) {
-    // TODO: save time of most recent run and only do messages sent after last run
-    // if (message.timestamp_ms > LAST_CHECKED_MS) continue
+    // only do messages sent after last run
+    if (Number(message.timestamp_ms) < LAST_CHECKED_MS) continue
 
     const webhookBody = new FormData()
     const payload: Record<string, string> = {
       username: message.sender.name,
       avatar_url: message.sender.user_dict.profile_pic_url,
     }
-    const files: Array<File> = []
+    let files: Array<File> = []
 
     switch (message.content.__typename) {
       case "SlideMessageText":
@@ -105,7 +119,7 @@ for (const chatID of CHAT_IDS) {
           payload.content = gallery.message
           break
         }
-        files.push(...gallery)
+        files = gallery
         break
       }
       case "SlideMessageXMAContent": {
@@ -115,7 +129,7 @@ for (const chatID of CHAT_IDS) {
           payload.content = gallery.message
           break
         }
-        files.push(...gallery)
+        files = gallery
         break
       }
       default: {
@@ -124,7 +138,13 @@ for (const chatID of CHAT_IDS) {
       }
     }
 
-    // TODO: bring over transcoder from discord-bot to make sure request doesnt get blocked for being too large
+    const fileSize = files.reduce((acc, c) => acc + c.size, 0)
+    if (fileSize > 20_000_000 * 0.95) {
+      // TODO: bring over transcoder from discord-bot to make it fit
+      console.log(`media is too big for discord, skipping upload`)
+      payload.content = "files were too big for discord :("
+      files = []
+    }
 
     for (let i = 0; i < files.length; i++)
       webhookBody.append(`files[${i}]`, files[i])
@@ -155,7 +175,7 @@ for (const chatID of CHAT_IDS) {
       await new Promise((r) => setTimeout(r, 1000 * attempt))
     }
     if (Error.isError(response)) {
-      console.error(`failed to send message to webhook: ${response.message}`)
+      console.error(`failed to send message to webhook: ${response.message}\n`)
       continue
     }
     console.log(`sent\n`)
