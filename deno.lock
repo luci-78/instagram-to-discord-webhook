@@ -1,0 +1,132 @@
+{
+  "version": "5",
+  "specifiers": {
+    "jsr:@std/assert@1": "1.0.19",
+    "jsr:@std/encoding@^1.0.11": "1.0.11",
+    "jsr:@std/internal@^1.0.12": "1.0.14",
+    "npm:@types/mime-db@^1.43.6": "1.43.6",
+    "npm:@types/node@^26.6.12": "26.6.12",
+    "npm:impit@~0.14.10": "0.14.10",
+    "npm:mime-db@^1.54.0": "1.54.0",
+    "npm:tough-cookie-file-store@4": "4.0.0",
+    "npm:tough-cookie@^6.1.1": "6.1.1"
+  },
+  "jsr": {
+    "@std/assert@1.0.19": {
+      "integrity": "eaada96ee120cb980bc47e040f82814d786fe8162ecc53c91d8df60b8755991e",
+      "dependencies": [
+        "jsr:@std/internal"
+      ]
+    },
+    "@std/encoding@1.0.11": {
+      "integrity": "e7cef2f0b3153bccc17431e7c864a1de03a4b6d9647389c43e08aaa775d37385"
+    },
+    "@std/internal@1.0.14": {
+      "integrity": "291516b3d4c35024d6ffbc0a9df5bf4c64116e05b50012cf846710152d2ffdf7"
+    }
+  },
+  "npm": {
+    "@types/mime-db@1.43.6": {
+      "integrity": "sha512-r2cqxAt/Eo5yWBOQie1lyM1JZFCiORa5xtLlhSZI0w8RJggBPKw8c4g/fgQCzWydaDR5bL4imnmix2d1n52iBw=="
+    },
+    "@types/node@26.6.12": {
+      "integrity": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==",
+      "dependencies": [
+        "undici-types"
+      ]
+    },
+    "impit-darwin-arm64@0.14.10": {
+      "integrity": "sha512-GiiicKOq0cYzAUTLgxvcfOt9WdQ5RH0FQUdQE99BjxqDFyBO9LIHHWDzZHxXsge/S24JZIGASXy54w7iDB40Cg==",
+      "os": ["darwin"],
+      "cpu": ["arm64"]
+    },
+    "impit-darwin-x64@0.14.10": {
+      "integrity": "sha512-CreSnstF/ZUwcG8ZDxq5QzfCEIKy47KyQNVTFnOsaVUr9fdECOpheZbWa4R2f/U58hATWmR3XwPNqS67RwaRBQ==",
+      "os": ["darwin"],
+      "cpu": ["x64"]
+    },
+    "impit-linux-arm64-gnu@0.14.10": {
+      "integrity": "sha512-AUjwju9/DmuzdhINaptU74O7ED3GxxodnsJ1WZ/E0YIwoZDlDHERN7ulPoA1N88dPRpKaa3Jo1a9DK7K9l4ApQ==",
+      "os": ["linux"],
+      "cpu": ["arm64"]
+    },
+    "impit-linux-arm64-musl@0.14.10": {
+      "integrity": "sha512-cN+S4bF3b/ava9aUjXTneT6M3zUcpiuojl2huLyy0viGxxiJPxCj8DOvZWPaHMcKddkoPE7c3K55Ti1amkqpKQ==",
+      "os": ["linux"],
+      "cpu": ["arm64"]
+    },
+    "impit-linux-x64-gnu@0.14.10": {
+      "integrity": "sha512-QbV+rcRx/I0q08qi6pgKVhapiROjN1pDKM9XSOv12m/d0CXWHvYEp/j8xZ9JOto3hldB0Ure5Xuljc7QDxQl9A==",
+      "os": ["linux"],
+      "cpu": ["x64"]
+    },
+    "impit-linux-x64-musl@0.14.10": {
+      "integrity": "sha512-NODpMp7jbpwcx4jcgt985k94AThQhas0zFpVAwZILKoBqb5TIEy0fZoCOkR4FV0Q2svbcWMH40Y14lH/+Aw73A==",
+      "os": ["linux"],
+      "cpu": ["x64"]
+    },
+    "impit-win32-arm64-msvc@0.14.10": {
+      "integrity": "sha512-mwGb7BNWukJr3xA1/8UjuyTpvhEXGSKtowcOWElxR+l/UOS1NNxj+jxWEwRgB1W2qQgec0GZ3isdWlJ/bUKZhw==",
+      "os": ["win32"],
+      "cpu": ["arm64"]
+    },
+    "impit-win32-x64-msvc@0.14.10": {
+      "integrity": "sha512-8YttCSpBcXzzyvZFTPJ6J3RaXgVLcAxl/qGSXN+ZZyaKjAo0ur8CPhdhwVlAtRTmnGBQkKdCjvVOWblHOtch2Q==",
+      "os": ["win32"],
+      "cpu": ["x64"]
+    },
+    "impit@0.14.10": {
+      "integrity": "sha512-tQ/pJy8M1e0111+4F8tNgvlUjYTOAHzqF6hDnTJhoLPWBNFUXYo7a5gxhaJl3QuwiR0X3OmKXDZfhQyhPE9Fqg==",
+      "optionalDependencies": [
+        "impit-darwin-arm64",
+        "impit-darwin-x64",
+        "impit-linux-arm64-gnu",
+        "impit-linux-arm64-musl",
+        "impit-linux-x64-gnu",
+        "impit-linux-x64-musl",
+        "impit-win32-arm64-msvc",
+        "impit-win32-x64-msvc"
+      ]
+    },
+    "mime-db@1.54.0": {
+      "integrity": "sha512-aU5EJuIN2WDemCcAp2vFBfp/m4EAhWJnUNSSw0ixs7/kXbd6Pg64EmwJkNdFhB8aWt1sH2CTXrLxo/iAGV3oPQ=="
+    },
+    "tldts-core@7.6.10": {
+      "integrity": "sha512-vzgx1/xfJPXPeq9CsQn1iWvAAlwRiMuy62EXUNo8Sxgb5T2BHKhSt0uFLmx0OCTIECZS5qwaRz1IdolM4UneRA=="
+    },
+    "tldts@7.6.10": {
+      "integrity": "sha512-wtF8fVtodOhD/V/JmDIE9HrE1y6tTaLWlCQXHiJ3C7dMEMQqd6QPVMnY4zHlYaLwHZ27vrNSMkb2HAGgPobH7Q==",
+      "dependencies": [
+        "tldts-core"
+      ],
+      "bin": true
+    },
+    "tough-cookie-file-store@4.0.0": {
+      "integrity": "sha512-wV8bZsCCOgn3nXtHoOzFYqWNaN0U8u8167Rt+123vDUymsxY54HUqiyO2b6MPMUeKU2gwd4+EuoVNgx/J4RRyQ==",
+      "dependencies": [
+        "tough-cookie"
+      ]
+    },
+    "tough-cookie@6.1.1": {
+      "integrity": "sha512-rc1lW5ADTz0l5vDXcz/9SU9ud2n5c3eNyDHOaQjf1Qxiu6F4s/DcyCDRsRQ1E2jrgxrS9ig3WhK50nZtuoQ0Dw==",
+      "dependencies": [
+        "tldts"
+      ]
+    },
+    "undici-types@8.9.0": {
+      "integrity": "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="
+    }
+  },
+  "workspace": {
+    "dependencies": [
+      "jsr:@std/assert@1",
+      "jsr:@std/encoding@^1.0.11",
+      "npm:@types/mime-db@^1.43.6",
+      "npm:@types/node@^26.6.12",
+      "npm:impit@~0.14.10",
+      "npm:mime-db@^1.54.0",
+      "npm:tough-cookie-file-store@4",
+      "npm:tough-cookie@^6.1.1"
+    ]
+  }
+}
